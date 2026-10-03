@@ -10,6 +10,7 @@ pub struct SiteRenderer {
     templates: Templates,
     footer_links: String,
     nav_bar: String,
+    favicon: String,
 }
 
 impl SiteRenderer {
@@ -30,7 +31,12 @@ impl SiteRenderer {
             .collect::<Vec<_>>()
             .join("\n");
 
-        Ok(Self { templates, footer_links, nav_bar })
+        let favicon = config
+            .favicon
+            .map(|href| format!(r#"<link rel="icon" href="{}">"#, href))
+            .unwrap_or_default();
+
+        Ok(Self { templates, footer_links, nav_bar, favicon })
     }
 
     pub fn render_page(&self, input: &str) -> Result<String> {
@@ -44,6 +50,7 @@ impl SiteRenderer {
 
         Ok(self.templates.base
             .replace("{title}", title)
+            .replace("{favicon}", &self.favicon)
             .replace("{header}", &header)
             .replace("{content}", &body)
             .replace("{footer}", &footer))
@@ -70,6 +77,7 @@ impl SiteRenderer {
 
         Ok(self.templates.base
             .replace("{title}", title)
+            .replace("{favicon}", &self.favicon)
             .replace("{header}", &header)
             .replace("{content}", &body)
             .replace("{footer}", &footer))
@@ -98,6 +106,7 @@ impl SiteRenderer {
 
         Ok(self.templates.base
             .replace("{title}", "Writings")
+            .replace("{favicon}", &self.favicon)
             .replace("{header}", &header)
             .replace("{content}", &body)
             .replace("{footer}", &footer))

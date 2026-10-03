@@ -85,6 +85,9 @@ author: "Your name"
 description: "New Kuro Website"
 url: "http://localhost:3000"
 
+# path to the browser tab icon, relative to static/
+favicon: "/favicon.ico"
+
 # the links will be displayed in the footer
 socials:
     - label: github
@@ -95,4 +98,14 @@ pages:
     - label: about
       path: /about
 ```
+
+### Favicon
+
+Drop your icon file (`.ico`, `.svg`, `.png`, etc.) into `static/`, then point `favicon` in `kuro.yml` at its path. Anything in `static/` is copied to the root of `dist/`, so a file at `static/favicon.ico` is served at `/favicon.ico`.
+
+```yaml
+favicon: "/favicon.ico"
+```
+
+Leave `favicon` unset to omit the tab icon.
 

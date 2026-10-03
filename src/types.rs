@@ -57,4 +57,6 @@ pub struct Config {
     pub socials: Vec<FooterLink>,
     #[serde(default)]
     pub pages: Vec<SitePaths>,
+    #[serde(default)]
+    pub favicon: Option<String>,
 }
