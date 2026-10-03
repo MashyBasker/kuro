@@ -56,6 +56,7 @@ pub fn md_to_html(input: &str) -> String {
     options.extension.footnotes = true;
     options.extension.subtext = true;
     options.extension.subscript = true;
+    options.extension.header_ids = Some("".to_string());
     options.parse.smart = true;
 
     markdown_to_html(input, &options)
